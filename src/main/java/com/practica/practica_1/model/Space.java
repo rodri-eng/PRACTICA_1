@@ -3,6 +3,7 @@ package com.practica.practica_1.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 public class Space {
@@ -24,6 +25,7 @@ public class Space {
     private Integer capacity;
 
     @Column(nullable = false)
+    @Pattern(regexp="LAB|AUDITORIUM", message="El tipo solo puede ser LAB o AUDITORIUM")
     private String type;
 
     @Column(nullable = false)

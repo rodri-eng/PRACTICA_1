@@ -9,6 +9,7 @@ public class UserResponseDTO {
     @NotBlank
     private String username;
 
+    @NotBlank
     private String email;
 
     public UserResponseDTO() {

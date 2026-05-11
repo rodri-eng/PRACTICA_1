@@ -1,5 +1,7 @@
 package com.practica.practica_1.controller;
 
+import com.practica.practica_1.dto.LoginRequestDTO;
+import com.practica.practica_1.dto.LoginResponseDTO;
 import com.practica.practica_1.dto.UserRequestDTO;
 import com.practica.practica_1.dto.UserResponseDTO;
 import com.practica.practica_1.service.UserService;
@@ -20,6 +22,11 @@ public class UserController {
     @PostMapping("/register")
     public ResponseEntity<UserResponseDTO> registerUser(@Valid @RequestBody UserRequestDTO user) {
         return ResponseEntity.ok(userService.registerUser(user));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponseDTO> login(@Valid @RequestBody LoginRequestDTO loginRequestDTO) {
+        return ResponseEntity.ok(userService.loginUser(loginRequestDTO));
     }
 
 }
